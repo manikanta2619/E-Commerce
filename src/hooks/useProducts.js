@@ -10,8 +10,26 @@ export const useProducts = () => {
     const fetchProducts = async () => {
       try {
         setLoading(true);
-        const response = await axios.get('https://fakestoreapi.com/products');
-        setProducts(response.data);
+        // Fetch from multiple sources to get more products
+        const [fakeStoreRes, dummyJsonRes] = await Promise.all([
+          axios.get('https://fakestoreapi.com/products'),
+          axios.get('https://dummyjson.com/products?limit=50')
+        ]);
+        
+        const fakeStoreProducts = fakeStoreRes.data;
+        
+        // Map DummyJSON products to match FakeStore API structure
+        const dummyProducts = dummyJsonRes.data.products.map(p => ({
+          id: `dummy-${p.id}`,
+          title: p.title,
+          price: p.price,
+          category: p.category,
+          description: p.description,
+          image: p.thumbnail,
+          rating: { rate: p.rating, count: p.stock }
+        }));
+
+        setProducts([...fakeStoreProducts, ...dummyProducts]);
         setError(null);
       } catch (err) {
         setError(err.message || 'Failed to fetch products');

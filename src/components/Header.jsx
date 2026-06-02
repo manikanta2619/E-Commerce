@@ -22,15 +22,15 @@ export const Header = () => {
           <nav className="hidden md:flex items-center space-x-8">
             <Link to="/" className="text-surface-600 hover:text-primary-600 font-medium transition-colors">Home</Link>
             <Link to="/products" className="text-surface-600 hover:text-primary-600 font-medium transition-colors">Products</Link>
-            <a href="#" className="text-surface-600 hover:text-primary-600 font-medium transition-colors">Categories</a>
-            <a href="#" className="text-surface-600 hover:text-primary-600 font-medium transition-colors">About</a>
+            <Link to="/products" className="text-surface-600 hover:text-primary-600 font-medium transition-colors">Categories</Link>
+            <Link to="/about" className="text-surface-600 hover:text-primary-600 font-medium transition-colors">About</Link>
           </nav>
 
           {/* Right Icons */}
           <div className="flex items-center space-x-4 sm:space-x-6">
-            <button className="text-surface-600 hover:text-primary-600 transition-colors p-2 hidden sm:block">
+            <Link to="/products" className="text-surface-600 hover:text-primary-600 transition-colors p-2 hidden sm:block">
               <Search className="w-5 h-5" />
-            </button>
+            </Link>
             
             <button 
               className="relative p-2 text-surface-600 hover:text-primary-600 transition-colors"
